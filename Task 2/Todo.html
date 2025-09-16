@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+  <title>Todo Sumerge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="Todo.css" />
+</head>
+
+<body>
+    
+  <!-- Modal -->
+  <dialog id="addTaskModal" aria-labelledby="addTaskModalLabel">
+    <form id="task-form">
+      <div class="modal-header">
+        <h2 id="addTaskModalLabel">Add New Task</h2>
+        <button type="button" id="close-add-task" aria-label="Close">X</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field">
+          <label for="task-name">Task Name <span aria-hidden="true"></span></label>
+          <input type="text" id="task-name" placeholder="Task Name" required />
+        </div>
+
+        <div class="field">
+          <label for="task-priority">Priority</label>
+          <input type="number" id="task-priority" min="1" max="5" placeholder="3" />
+        </div>
+
+        <div class="field">
+          <label for="task-category">Category</label>
+          <select id="task-category">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Fitness">Fitness</option>
+            <option value="Errands">Errands</option>
+            <option value="Study">Study</option>
+            <option value="Shopping">Shopping</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="task-due-date">Due Date</label>
+          <input type="date" id="task-due-date" />
+        </div>
+
+        <div class="field">
+          <label for="task-due-time">Due Time</label>
+          <input type="time" id="task-due-time" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancel-add-task">Cancel</button>
+        <button type="submit" id="submit-add-task">Add Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- El 2 columns baa2a-->
+  <div class="container">
+    <div class="body">
+
+      <div class="header">
+        <h1>Todo List</h1>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar">
+        <form id="search-form">
+          <input type="text" id="search-input" placeholder="Search..." />
+          <div class="search-scope">
+            <label>
+              <input type="radio" name="search-scope" id="scope-uncompleted" value="uncompleted" checked/>
+              Uncompleted
+            </label>
+            <label>
+              <input type="radio" name="search-scope" id="scope-completed" value="completed" />
+              Completed
+            </label>
+          </div>
+          <button type="submit" id="search-button">Search</button>
+        </form>
+      </div>
+
+      <!--Add Task-->
+      <div class="add-task">
+        <h2>Add New Task</h2>
+        <button type="button" id="open-add-task" data-target="#addTaskModal">Add Task</button>
+      </div>
+
+      <div class="Tasks">
+        <div class="row">
+          <div class="col uncompleted">
+            <h2>Uncompleted Tasks</h2>
+            <button type="button" id="sort-priority">Sort by Priority</button>
+            <button type="button" id="sort-duedate">Sort by Due Date</button>
+            <button type ="button" id="sort-time">Sort by Time</button>
+            <ul class="task-list" id="uncompleted-list">
+              <li class="task-item" data-priority="3" data-duedate="2024-06-30" data-duetime="14:00" data-category="Work">
+                <input type="checkbox" class="task-checkbox" />
+                <span class="task-name">Sample Task 1</span>
+                <span class="task-priority">Priority: 3</span>
+                <span class="task-due-date">Due: 2024-06-30</span>
+                <span class="task-due-time">Time: 14:00</span>
+                <span class="task-category">Category: Work</span>
+                <br />
+                <button class="edit-task" type="button">Edit</button>
+                <button class="delete-task" type="button">Delete</button>
+                <button class="complete-task" type="button">Complete</button>
+              </li>
+
+              <li class="task-item" data-priority="1" data-duedate="2024-07-05" data-duetime="09:00" data-category="Personal">
+                <input type="checkbox" class="task-checkbox" />
+                <span class="task-name">Sample Task 2</span>
+                <span class="task-priority">Priority: 1</span>
+                <span class="task-due-date">Due: 2024-07-05</span>
+                <span class="task-due-time">Time: 09:00</span>
+                <span class="task-category">Category: Personal</span>
+                <br />
+                <button class="edit-task" type="button">Edit</button>
+                <button class="delete-task" type="button">Delete</button>
+                <button class="complete-task" type="button">Complete</button>
+              </li>
+
+              <li class="task-item" data-priority="5" data-duedate="2024-07-10" data-duetime="18:00" data-category="Shopping">
+                <input type="checkbox" class="task-checkbox" />
+                <span class="task-name">Sample Task 3</span>
+                <span class="task-priority">Priority: 5</span>
+                <span class="task-due-date">Due: 2024-07-10</span>
+                <span class="task-due-time">Time: 18:00</span>
+                <span class="task-category">Category: Shopping</span>
+                <br />
+                <button class="edit-task" type="button">Edit</button>
+                <button class="delete-task" type="button">Delete</button>
+                <button class="complete-task" type="button">Complete</button>
+              </li>
+            </ul>
+          </div> <!-- col end -->
+
+          <!-- Completed -->
+          <div class="col completed">
+            <h2>Completed Tasks</h2>
+            <button type="button" id="sort-priority">Sort by Priority</button>
+            <button type="button" id="sort-duedate">Sort by Due Date</button>
+            <button type ="button" id="sort-time">Sort by Time</button>
+            <ul class="task-list" id="completed-list">
+              <li class="task-item" data-priority="2" data-duedate="2024-06-25" data-duetime="11:00" data-category="Fitness">
+                <input type="checkbox" class="task-checkbox" checked />
+                <span class="task-name">Completed Task 1</span>
+                <span class="task-priority">Priority: 2</span>
+                <span class="task-due-date">Due: 2024-06-25</span>
+                <span class="task-due-time">Time: 11:00</span>
+                <span class="task-category">Category: Fitness</span>
+                <br />
+                <button class="edit-task" type="button">Edit</button>
+                <button class="delete-task" type="button">Delete</button>
+                <button class="uncomplete-task" type="button">Uncomplete</button>
+              </li>
+
+              <li class="task-item" data-priority="4" data-duedate="2024-06-20" data-duetime="16:00" data-category="Study">
+                <input type="checkbox" class="task-checkbox" checked />
+                <span class="task-name">Completed Task 2</span>
+                <span class="task-priority">Priority: 4</span>
+                <span class="task-due-date">Due: 2024-06-20</span>
+                <span class="task-due-time">Time: 16:00</span>
+                <span class="task-category">Category: Study</span>
+                <br />
+                <button class="edit-task" type="button">Edit</button>
+                <button class="delete-task" type="button">Delete</button>
+                <button class="uncomplete-task" type="button">Uncomplete</button>
+              </li>
+
+              <li class="task-item" data-priority="1" data-duedate="2024-06-15" data-duetime="08:00" data-category="Errands">
+                <input type="checkbox" class="task-checkbox" checked />
+                <span class="task-name">Completed Task 3</span>
+                <span class="task-priority">Priority: 1</span>
+                <span class="task-due-date">Due: 2024-06-15</span>
+                <span class="task-due-time">Time: 08:00</span>
+                <span class="task-category">Category: Errands</span>
+                <br />
+                <button class="edit-task" type="button">Edit</button>
+                <button class="delete-task" type="button">Delete</button>
+                <button class="uncomplete-task" type="button">Uncomplete</button>
+              </li>
+            </ul>
+          </div> <!-- col end -->
+
+        </div> <!-- row end -->
+      </div> <!-- Tasks end -->
+
+    </div> <!-- body end -->
+  </div> <!-- container end -->
+  <script src="Todo.js"></script>
+</body>
+</html>
